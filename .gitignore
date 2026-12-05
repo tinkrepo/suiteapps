@@ -1,0 +1,7 @@
+*.iml
+.gradle
+/build
+/app/build
+.DS_Store
+.idea/
+.artifacts/
