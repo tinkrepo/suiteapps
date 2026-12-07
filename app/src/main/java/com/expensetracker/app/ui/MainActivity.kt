@@ -145,6 +145,11 @@ class MainActivity : ComponentActivity() {
                                     currentBudget = latestBudget,
                                     onSaveBudget = { amount, mode ->
                                         viewModel.saveBudget(amount, mode)
+                                    },
+                                    onNavigateToHome = {
+                                        navController.navigate(Screen.Home.route) {
+                                            popUpTo(Screen.Home.route) { inclusive = true }
+                                        }
                                     }
                                 )
                             }

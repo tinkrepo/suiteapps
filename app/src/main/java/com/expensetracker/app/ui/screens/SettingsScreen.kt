@@ -33,7 +33,8 @@ import com.expensetracker.app.domain.model.BudgetMode
 @Composable
 fun SettingsScreen(
     currentBudget: Budget?,
-    onSaveBudget: (amountMinor: Long, mode: BudgetMode) -> Unit
+    onSaveBudget: (amountMinor: Long, mode: BudgetMode) -> Unit,
+    onNavigateToHome: () -> Unit
 ) {
     var budgetAmountText by remember(currentBudget) {
         mutableStateOf(currentBudget?.let { (it.amountMinor / 100).toString() } ?: "15000")
@@ -108,6 +109,7 @@ fun SettingsScreen(
                         val amountMinor = MoneyFormatter.parseToMinor(budgetAmountText)
                         if (amountMinor > 0) {
                             onSaveBudget(amountMinor, selectedMode)
+                            onNavigateToHome()
                         }
                     },
                     modifier = Modifier
