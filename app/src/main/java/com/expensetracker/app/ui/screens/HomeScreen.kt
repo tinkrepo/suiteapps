@@ -239,9 +239,10 @@ fun TransactionItem(transaction: Transaction, onDelete: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                if (!transaction.note.isNull_or_empty()) {
+                val note = transaction.note
+                if (!note.isNullOrEmpty()) {
                     Text(
-                        text = transaction.note,
+                        text = note,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -263,4 +264,4 @@ fun TransactionItem(transaction: Transaction, onDelete: () -> Unit) {
     }
 }
 
-private fun String?.isNull_or_empty(): Boolean = this == null || this.isEmpty()
+
